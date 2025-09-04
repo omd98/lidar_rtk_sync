@@ -1,5 +1,6 @@
 # this script extracts PointCloud2 messages from a ROS2 bag and saves them as PCD
-
+#run the rosbage play command in another terminal to play the bag while this node is running
+# make sure ros2 bag play bage_name --clock 
 
 
 import rclpy
@@ -55,9 +56,11 @@ def main(args=None):
     try:
         rclpy.spin(node)
     except KeyboardInterrupt:
-        pass
-    node.destroy_node()
-    rclpy.shutdown()
+        node.get_logger().info('Interrupted by user (Ctrl+C)')
+    finally:
+        if rclpy.ok():
+            node.destroy_node()
+            rclpy.shutdown()
 
 
 if __name__ == '__main__':

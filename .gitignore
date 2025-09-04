@@ -37,7 +37,9 @@ srv/_*.py
 *.pyc
 qtcreator-*
 *.user
-
+*.las
+*.laz
+*.ply
 /planning/cfg
 /planning/docs
 /planning/src

@@ -1,0 +1,9 @@
+{
+  "pipeline": [
+    "global_map.pcd",
+    {
+      "type": "writers.las",
+      "filename": "output.las"
+    }
+  ]
+}
