@@ -21,6 +21,8 @@ devel_isolated/
 /cfg/cpp/
 /cfg/*.py
 
+*.log
+
 # Ignore generated docs
 *.dox
 *.wikidoc
@@ -44,7 +46,9 @@ qtcreator-*
 /planning/docs
 /planning/src
 
+
 *~
+
 
 # Emacs
 .#*

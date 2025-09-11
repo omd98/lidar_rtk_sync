@@ -219,7 +219,9 @@ def process_point_cloud(pcd_file, timestamp, rtk_times, utm_x, utm_y, utm_z, ref
             logger.debug("Point cloud has color information")
 
         # Calculate translation
-        translation = np.array([x_interp - ref_x, y_interp - ref_y, z_interp - ref_z])
+        # translation = np.array([x_interp - ref_x, y_interp - ref_y, z_interp - ref_z])
+        translation = np.array([x_interp , y_interp , z_interp ])  # No reference subtraction
+
         logger.debug(f"Translation vector: [{translation[0]:.2f}, {translation[1]:.2f}, {translation[2]:.2f}]")
         
         # Validate translation
@@ -292,8 +294,8 @@ def main():
         logger.info("✅ Manual translation test passed")
         
         # === CONFIG ===
-        pcd_folder = '/home/leggeed/legged_ws/raw_pcd'
-        output_folder = 'pcd_georeferenced'
+        pcd_folder = '/home/leggeed/dbh_PostProcess/PCD/v01_busstation/pcd_timestamp/'
+        output_folder = 'georefrence'
         rtk_csv = '/home/leggeed/legged_ws/bags/v01_bustation/RTK_records/03-09/ublox_log_20250903_163651.csv'
 
         logger.debug(f"PCD folder: {pcd_folder}")

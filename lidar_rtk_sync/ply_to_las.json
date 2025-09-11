@@ -1,0 +1,9 @@
+{
+  "pipeline": [
+    "georefrence/georeferenced_scan_1756888638.8.ply",
+    {
+      "type": "writers.las",
+      "filename": "georefrence/georeferenced_scan_1756888638.8.las"
+    }
+  ]
+}
